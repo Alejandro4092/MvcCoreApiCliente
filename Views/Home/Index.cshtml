@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@section Scripts{
+        <script>
+        $(document).ready(function () {
+            $("#btnpersonas").click(function () {
+                let url="https://apipersonasacm-f5asbxdvfkgta4df.italynorth-01.azurewebsites.net/";
+                let request="/api/Personas";
+                $.ajax({
+                    url: url + request,
+                    method: "GET",
+                    success: function (data) {
+                        var tbody = $("table tbody");
+                        tbody.empty();
+                        data.forEach(function (persona) {
+                            var row = "<tr>" +
+                                "<td>" + persona.idPersona + "</td>" +
+                                "<td>" + persona.nombre + "</td>" +
+                                "<td>" + persona.email + "</td>" +
+                                "<td>" + persona.edad + "</td>" +
+                                "</tr>";
+                            tbody.append(row);
+                        });
+                    },
+                    error: function (error) {
+                        console.error("Error al cargar personas:", error);
+                    }
+                });
+            });
+        });
+    </script>
+
+}
+
+<div class="text-center">
+    <h1 class="display-4">Api Personas Cliente</h1>
+    <button class="btn btn-warning" id="btnpersonas">Cargar Personas</button>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Edad</th>
+            </tr>
+            </thead>
+        <tbody>
+           
+            </tbody>
+    </table>
+</div>
